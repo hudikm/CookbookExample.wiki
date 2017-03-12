@@ -19,4 +19,12 @@
  ````
 poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 
+3. Vytvorte novú triedu typu fragment s názvom RecipeFragment (môžete použiť `new -> fragment -> fragment(list)`, pozn. odčiarknite generovanie factory metód, nie je ich treba). Tento fragment bude zobrazovať zoznam receptov: názov + obrázok
+
+    Násladne budú vygenerované tieto súbory:
+    - _ RecipeFragment.java _ - fragment trieda
+    - _ fragment_item_list.xml _ - layout fragmentu
+    - _ fragment_item.xml _ - layout jedného riadku v zozname (RecycleListView)
+
+
 
