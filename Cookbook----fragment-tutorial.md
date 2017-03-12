@@ -26,5 +26,5 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     - _fragment_item_list.xml_ - layout fragmentu
     - _fragment_item.xml_ - layout jedného riadku v zozname (RecycleListView)
 
-
-
+4. Urobte nasledújúce úpravy vo _RecipeFragment_
+   - upravte interface `OnListFragmentInteractionListener` tak aby mal nasledovnú metódu `void onListFragmentInteraction(Recipe item, int position);`
