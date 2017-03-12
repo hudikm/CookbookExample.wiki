@@ -82,7 +82,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
         return fragment;
     } 
 ```` 
-10. Upravte layout súbor prisluchajúci k `DetailFragment`aby obsahoval ImageView, ListView, TextView
+10. Upravte layout súbor prisluchajúci k `DetailFragment` aby obsahoval ImageView, ListView, TextView
  ````xml
  <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
@@ -115,3 +115,4 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     </LinearLayout>
 </ScrollView>
  ````
+11.  V triede `DetailFragment` vyplnte vytvorené UI dátami o danom recepte. pri listView prvku použite ako adaptér ArrayAdapter: `new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)` 
