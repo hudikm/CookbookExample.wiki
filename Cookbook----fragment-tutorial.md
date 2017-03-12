@@ -1,3 +1,3 @@
-## ## ## ## ## Tutorial pre vytvorenie demo aplikácie kuchárska kniha
+### Tutorial pre vytvorenie demo aplikácie kuchárska kniha
 
 
