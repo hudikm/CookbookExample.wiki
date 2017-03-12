@@ -25,14 +25,19 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     - _RecipeFragment.java_ - fragment trieda
     - _fragment_item_list.xml_ - layout fragmentu
     - _fragment_item.xml_ - layout jedného riadku v zozname (RecycleListView)
+    - _MyRecepyRecyclerViewAdapter.java_ - layout jedného riadku v zozname (RecycleListView)
 
-4. Urobte nasledújúce úpravy vo _RecipeFragment_
+4. Urobte nasledujúce úpravy v _RecipeFragment_
    - upravte interface `OnListFragmentInteractionListener` tak aby mal nasledovnú metódu `void onListFragmentInteraction(Recipe item, int position);`
-       - `Recipe item` - objekt typu recept, ktorý bol vybraný zo zoznamu, užívateľ naň klikol
-       - `int position` - pozícia (index) objektu v zozname `List<Recipe>`
+       - `Recipe item` - objekt typu recept, ktorý bol vybraný zo zoznamu - užívateľ naň klikol
+       - `int position` - pozícia (index) objektu v zozname `List<Recipe>`, tento list je uložený v Singleton objekte
    - inicializujte RecycleView dynamický zoznam
    ````java
        RecyclerView recyclerView = (RecyclerView) view;
-       recyclerView.setLayoutManager(new LinearLayoutManager(context));
+       recyclerView.setLayoutManager(new LinearLayoutManager(context));  
        recyclerView.setAdapter(new MyRecepyRecyclerViewAdapter(Singleton.getInstance().getRecipes(), mListener));
    ````
+5. Upravte _fragment_item.xml_ tak aby obsahoval ImageView (malý nahľadový obrázok) s id: smallImage a TextView id:content názov receptu
+
+
+  
