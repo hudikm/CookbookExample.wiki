@@ -47,7 +47,23 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
       ````java
        holder.mImageView.setImageBitmap(recipes.get(position).getBitmapFromAsset(context));
        holder.mContentView.setText(recipes.get(position).title);
-      ```` 
- 
+      ````
 
+7. Upravte hlavnú triedu `MainActivity`
+     - Pomocou supportFragment manažéra pridajte nový RecipeFragment do pripraveného kontajnera
+     ````java
+        FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
+        fragmentTransaction.replace(R.id.listFrameLayout, RecipeFragment.newInstance());
+        fragmentTransaction.commit();
+     ````
+     - implementujte interface `RecipeFragment.OnListFragmentInteractionListener`
+8. Otestujte aplikaciu. Popužite Toast na vypisanie informácie o recepte na, ktorý užívateľ klikol:
+
+   ````java
+   @Override
+    public void onListFragmentInteraction(Recipe item, int position) {
+        Toast.makeText(this,item.title,Toast.LENGTH_SHORT).show();
+        createFragment(position);
+   }
+   ````
   
