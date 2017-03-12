@@ -28,5 +28,6 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 
 4. Urobte nasledújúce úpravy vo _RecipeFragment_
    - upravte interface `OnListFragmentInteractionListener` tak aby mal nasledovnú metódu `void onListFragmentInteraction(Recipe item, int position);`
-   -- jdasjkhdjh
+       - `Recipe item` - objekt typu recept, ktorý bol vybraný zo zoznamu
+       - `int position` - pozícia (index) objektu v zozname `List<Recipe>`
 
