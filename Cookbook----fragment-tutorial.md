@@ -72,7 +72,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 ## Fragment detail
 
 9. Vytvorte nový prázdny fragment s názvom DetailFragment
-   - Vytvorte faktory metódu newInstance, ktorá vráti insťanciu novo vytvoreného fragmentu
+   - Vytvorte faktory metódu newInstance, ktorá vráti insťanciu novo vytvoreného fragmentu. faktory metóda by mala mať vstupný parameter position, ktorý informuje novú aktivitu o tom, ktorý detail receptu má zobraziť
 ````java
    public static DetailFragment newInstance(int position) {
         DetailFragment fragment = new DetailFragment();
@@ -82,3 +82,36 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
         return fragment;
     } 
 ```` 
+10. Upravte layout súbor prisluchajúci k `DetailFragment`aby obsahoval ImageView, ListView, TextView
+ ````xml
+ <?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="252dp"
+            android:layout_height="168dp"
+            app:srcCompat="@android:drawable/progress_indeterminate_horizontal"
+            android:id="@+id/recipeImage" />
+
+        <ListView
+            android:layout_width="wrap_content"
+            android:layout_height="250dp"
+
+            android:id="@+id/ingredientsList" />
+
+        <TextView
+            android:text="TextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/detailRecipe" />
+    </LinearLayout>
+</ScrollView>
+ ````
