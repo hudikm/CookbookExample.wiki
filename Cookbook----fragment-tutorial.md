@@ -9,7 +9,7 @@
 
 2. Doplnte do `activity_main.xml` view kontajner do ktorého sa bude vkladať nový fragment
  ````xml 
-   <FrameLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_alignParentEnd="true"
@@ -17,5 +17,6 @@
         android:id="@+id/listFrameLayout">
     </FrameLayout>
  ````
+poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 
 
