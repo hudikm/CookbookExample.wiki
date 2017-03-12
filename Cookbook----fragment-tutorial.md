@@ -60,11 +60,25 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 8. Otestujte aplikaciu. Použite Toast na vypisanie informácie o recepte na, ktorý užívateľ klikol:
 
    ````java
-   //MainActivity
+   //MainActivity.java
    @Override
     public void onListFragmentInteraction(Recipe item, int position) {
         Toast.makeText(this,item.title,Toast.LENGTH_SHORT).show();
         createFragment(position);
    }
    ````
-  
+
+***
+## Fragment detail
+
+9. Vytvorte nový prázdny fragment s názvom DetailFragment
+   - Vytvorte faktory metódu newInstance, ktorá vráti insťanciu novo vytvoreného fragmentu
+````java
+   public static DetailFragment newInstance(int position) {
+        DetailFragment fragment = new DetailFragment();
+        Bundle args = new Bundle();
+        args.putInt(ARG_PARAM1, position);
+        fragment.setArguments(args);
+        return fragment;
+    } 
+```` 
