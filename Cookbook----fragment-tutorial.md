@@ -25,7 +25,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     - _RecipeFragment.java_ - fragment trieda
     - _fragment_item_list.xml_ - layout fragmentu
     - _fragment_item.xml_ - layout jedného riadku v zozname (RecycleListView)
-    - _MyRecepyRecyclerViewAdapter.java_ - layout jedného riadku v zozname (RecycleListView)
+    - _MyRecepyRecyclerViewAdapter.java_ - trieda implementujúca recycleView adapter
 
 4. Urobte nasledujúce úpravy v _RecipeFragment_
    - upravte interface `OnListFragmentInteractionListener` tak aby mal nasledovnú metódu `void onListFragmentInteraction(Recipe item, int position);`
@@ -37,7 +37,16 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
        recyclerView.setLayoutManager(new LinearLayoutManager(context));  
        recyclerView.setAdapter(new MyRecepyRecyclerViewAdapter(Singleton.getInstance().getRecipes(), mListener));
    ````
-5. Upravte _fragment_item.xml_ tak aby obsahoval ImageView (malý nahľadový obrázok) s id: smallImage a TextView id:content názov receptu
+5. Upravte _fragment_item.xml_ tak aby obsahoval `ImageView` (malý nahľadový obrázok) s id: smallImage a `TextView` id:content názov receptu
 
+6. Upravte _MyRecepyRecyclerViewAdapter_ 
+    - upravte vnorenú triedu Viewholder: najdi insťancie ui prvkov vytcorených v súbore _fragment_item.xml_
+    - upravte _MyRecepyRecyclerViewAdapter_ tak aby pracoval s dátami uloženými v liste typu `List<Recipe>`
+    - upravte `onBindViewHolder`
+        ```` java
+          holder.mImageView.setImageBitmap(recipes.get(position).getBitmapFromAsset(context));
+          holder.mContentView.setText(recipes.get(position).title);
+        ```` 
+ 
 
   
