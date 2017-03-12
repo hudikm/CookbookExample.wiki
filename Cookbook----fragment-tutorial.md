@@ -28,6 +28,11 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 
 4. Urobte nasledújúce úpravy vo _RecipeFragment_
    - upravte interface `OnListFragmentInteractionListener` tak aby mal nasledovnú metódu `void onListFragmentInteraction(Recipe item, int position);`
-       - `Recipe item` - objekt typu recept, ktorý bol vybraný zo zoznamu
+       - `Recipe item` - objekt typu recept, ktorý bol vybraný zo zoznamu, užívateľ naň klikol
        - `int position` - pozícia (index) objektu v zozname `List<Recipe>`
-
+   - inicializujte RecycleView dynamický zoznam
+   ````java
+       RecyclerView recyclerView = (RecyclerView) view;
+       recyclerView.setLayoutManager(new LinearLayoutManager(context));
+       recyclerView.setAdapter(new MyRecepyRecyclerViewAdapter(Singleton.getInstance().getRecipes(), mListener));
+   ````
