@@ -115,4 +115,13 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     </LinearLayout>
 </ScrollView>
  ````
-11.  V triede `DetailFragment` vyplnte vytvorené UI dátami o danom recepte. pri listView prvku použite ako adaptér ArrayAdapter: `new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)` 
+11. V triede `DetailFragment` vyplnte vytvorené UI dátami o danom recepte. pri listView prvku použite ako adaptér ArrayAdapter: `new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)` 
+
+12. Vytvorte funkcionalitu tak aby po kliknutí na recept v zozname receptov sa zobrazil o tomto recepte detail. Inak povedané, treba vytvortiť novú inštanciu DetailFragmentu a zobraziť ju pri volaní metódy `onListFragmentInteraction` 
+
+
+***
+Vytvorte funkcionalitu otáčania
+
+
+
