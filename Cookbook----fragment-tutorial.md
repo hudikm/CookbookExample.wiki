@@ -57,7 +57,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
         fragmentTransaction.commit();
      ````
      - implementujte interface `RecipeFragment.OnListFragmentInteractionListener`
-8. Otestujte aplikaciu. Použite Toast na vypisanie informácie o recepte na, ktorý užívateľ klikol:
+8. Otestujte aplikaciu. Použite Toast na vypisanie informácie o recepte na ktorý užívateľ klikol:
 
    ````java
    //MainActivity.java
