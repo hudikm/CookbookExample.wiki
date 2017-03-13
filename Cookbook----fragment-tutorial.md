@@ -5,7 +5,7 @@
    Zakladný program obsahuje aktivitu `MainActivity` a pomocne triedy:
    - `model->Recipe` - Predstavuje triedu reprezentujucu datovy typ - jeden recept
    - `model->Singleton` - Trieda jedináčik, ktorá drží inštanciu načítanych dát: Pristup cez: `List<Recipe> getRecipes()` a `setRecipes(List<Recipe> recipes)` 
-   - `utilities->LoadData` - Pomocná trieda na načítanie dát zo suboru recepty.json (adresar assets) a deserializáciu json retazca do java objektu
+   - `utilities->LoadData` - Pomocná trieda na načítanie dát zo suboru recepty.json (adresar assets) a deserializáciu json reťazca do java objektu
 
 2. Doplnte do `activity_main.xml` view kontajner do ktorého sa bude vkladať nový fragment
  ````xml 
