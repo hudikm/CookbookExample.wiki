@@ -2,7 +2,7 @@
 
 1. Naklonovať základnú aplikáciu s [GitHub-u](https://github.com/hudikm/CookbookExample.git)
 
-   Zakladný program obsahuje aktivitu `MainActivity` a pomocne triedy:
+   Zakladný program obsahuje aktivitu `MainActivity` a pomocné triedy:
    - `model->Recipe` - Predstavuje triedu reprezentujucu datovy typ - jeden recept
    - `model->Singleton` - Trieda jedináčik, ktorá drží inštanciu načítanych dát: Pristup cez: `List<Recipe> getRecipes()` a `setRecipes(List<Recipe> recipes)` 
    - `utilities->LoadData` - Pomocná trieda na načítanie dát zo suboru recepty.json (adresar assets) a deserializáciu json reťazca do java objektu
