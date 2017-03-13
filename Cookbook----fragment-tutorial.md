@@ -73,7 +73,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 ## Fragment detail
 
 9. Vytvorte nový prázdny fragment s názvom DetailFragment
-   - Vytvorte faktory metódu newInstance, ktorá vráti insťanciu novo vytvoreného fragmentu. faktory metóda by mala mať vstupný parameter position, ktorý informuje novú aktivitu o tom, ktorý detail receptu má zobraziť
+   - Vytvorte factory metódu newInstance, ktorá vráti inštanciu novo vytvoreného fragmentu. Factory metóda by mala mať vstupný parameter position, ktorý informuje novú aktivitu o tom, ktorý recept má zobraziť.
 ````java
    public static DetailFragment newInstance(int position) {
         DetailFragment fragment = new DetailFragment();
