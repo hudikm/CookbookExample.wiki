@@ -51,6 +51,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 
 7. Upravte hlavnú triedu `MainActivity`
      - Pomocou supportFragment manažéra pridajte nový RecipeFragment do pripraveného kontajnera
+
      ````java
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
         fragmentTransaction.replace(R.id.listFrameLayout, RecipeFragment.newInstance());
