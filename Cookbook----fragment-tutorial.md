@@ -40,7 +40,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 5. Upravte _fragment_item.xml_ tak aby obsahoval `ImageView` (malý nahľadový obrázok) s id: smallImage a `TextView` id:content názov receptu
 
 6. Upravte _MyRecepyRecyclerViewAdapter_ 
-    - upravte vnorenú triedu Viewholder: najdi insťancie ui prvkov vytcorených v súbore _fragment_item.xml_
+    - upravte vnorenú triedu Viewholder: najdi inštancie ui prvkov vytcorených v súbore _fragment_item.xml_
     - upravte _MyRecepyRecyclerViewAdapter_ tak aby pracoval s dátami uloženými v liste typu `List<Recipe>`
     - upravte `onBindViewHolder` tak by pracoval s dátami receptov
 
@@ -82,6 +82,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
         return fragment;
     } 
 ```` 
+
 10. Upravte layout súbor prisluchajúci k `DetailFragment` aby obsahoval ImageView, ListView, TextView
  ````xml
  <?xml version="1.0" encoding="utf-8"?>
@@ -117,11 +118,52 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
  ````
 11. V triede `DetailFragment` vyplnte vytvorené UI dátami o danom recepte. pri listView prvku použite ako adaptér ArrayAdapter: `new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)` 
 
-12. Vytvorte funkcionalitu tak aby po kliknutí na recept v zozname receptov sa zobrazil o tomto recepte detail. Inak povedané, treba vytvortiť novú inštanciu DetailFragmentu a zobraziť ju pri volaní metódy `onListFragmentInteraction` 
+12. Vytvorte funkcionalitu tak aby po kliknutí na recept v zozname receptov sa zobrazil o tomto recepte detail. Inak povedané, treba vytvoriť novú inštanciu DetailFragmentu a zobraziť ju (_FragmentManager_) pri volaní metódy `onListFragmentInteraction` v MainActivity. 
 
 
 ***
-Vytvorte funkcionalitu otáčania
+## Vytvorte funkcionalitu otáčania
+
+1. V adresári `res` vytvorte nový adresár `layout-land`. V novo vytvorenom adresári vytvorte súbor `activity_main.xml` a  obsah nastavte na:
+````xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context="fri.uniza.sk.cookbookexample.MainActivity"
+    android:weightSum="10">
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentTop="true"
+        android:id="@+id/listFrameLayout">
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_weight="7"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:id="@+id/detailFragment">
+
+    </FrameLayout>
+</LinearLayout>
+````
+
+**Tento vytvorený layout sa bude zobrazovať pri rotáci dispeja (landscape)** 
+
+2. Implemntujte funkcionalitu, že pri _landscape_ zobrazení sa zobrazia dva fragmentu vedľa seba, to znamená, na ľavo sa zobrazí zoznam fragmentov a na pravo sa zobrazi detail o konkrétnom recepte. Na to aby ste to spravili, využite tú vlastnoť, že sa vám menia layouty v závislosti na rotácii zariadenia (pri landscape móde cez findViewByID by ste mali nájsť inštanciu _detailFragment_ containera a v prípade portrait zobrazenia bude _null_). 
+
+3. Ošetrite prípada _konfiguračnej zmeny_, kedy sa vám reštartuje aplikácia, tak aby si aplikácia zapametala posledný zvolený recept a pri rotácii obrazovky ho následne priamo zobrazila. 
 
 
 
