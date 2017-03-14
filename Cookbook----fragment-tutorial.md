@@ -42,9 +42,9 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 6. Upravte _MyRecepyRecyclerViewAdapter_ 
     - upravte vnorenú triedu Viewholder: v konštruktore najdi inštancie UI prvkov vytvorených v súbore _fragment_item.xml_ (_ImageView a TextView_). pozn. `itemView.findviewById(...)`
     - upravte _MyRecepyRecyclerViewAdapter_, aby pracoval s dátami uloženými v liste typu `List<Recipe>`
-    - upravte `onBindViewHolder`, aby pracoval s dátami receptov
-
+    - upravte `onBindViewHolder`, aby pracoval s dátami receptov t.j. naplnťe vytvorené UI dátami a zároveň si uložte do viewHoldera referenciu na dáta konkrétneho receptu
       ````java
+       holder.recipe = recipes.get(position);
        holder.mImageView.setImageBitmap(recipes.get(position).getBitmapFromAsset(context));
        holder.mContentView.setText(recipes.get(position).title);
       ````
