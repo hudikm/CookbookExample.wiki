@@ -87,7 +87,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 ## Fragment detail
 
 9. Vytvorte nový prázdny fragment s názvom DetailFragment
-   - Vytvorte factory metódu newInstance, ktorá vráti inštanciu novo vytvoreného fragmentu. Factory metóda by mala mať vstupný parameter position, ktorý informuje novú aktivitu o tom, ktorý recept má zobraziť.
+   - Vytvorte factory metódu _newInstance_, ktorá vráti inštanciu novo vytvoreného fragmentu. Factory metóda by mala mať vstupný parameter _position_, ktorý informuje novú aktivitu o tom, ktorý recept má zobraziť.
 ````java
    public static DetailFragment newInstance(int position) {
         DetailFragment fragment = new DetailFragment();
@@ -98,7 +98,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     } 
 ```` 
 
-10. Upravte layout súbor prisluchajúci k `DetailFragment` aby obsahoval ImageView, ListView, TextView
+10. Upravte layout súbor prisluchajúci k `DetailFragment` aby obsahoval _ImageView, ListView, TextView_
  ````xml
  <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
@@ -131,7 +131,8 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     </LinearLayout>
 </ScrollView>
  ````
-11. V triede `DetailFragment` vyplnte vytvorené UI dátami o danom recepte. pri listView prvku použite ako adaptér ArrayAdapter: `new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)` 
+11. V triede `DetailFragment` naplnte vytvorené UI dátami o danom recepte. Pri _listView _prvku použite ako adaptér _ArrayAdapter_: 
+`new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)` 
 
 12. Vytvorte funkcionalitu, aby po kliknutí na recept v zozname receptov sa zobrazil o tomto recepte detail. Inak povedané, treba vytvoriť novú inštanciu DetailFragmentu a zobraziť ju (_FragmentManager_) pri volaní metódy `onListFragmentInteraction` v MainActivity. 
 
@@ -174,11 +175,15 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 </LinearLayout>
 ````
 
-**Tento vytvorený layout sa bude zobrazovať pri rotáci dispeja (landscape)** 
+**Tento vytvorený layout sa bude zobrazovať pri rotácii displeja (landscape)** 
 
-2. Implemntujte funkcionalitu, že pri _landscape_ zobrazení sa zobrazia dva fragmentu vedľa seba, to znamená, na ľavo sa zobrazí zoznam fragmentov a na pravo sa zobrazi detail o konkrétnom recepte. Na to aby ste to spravili, využite tú vlastnoť, že sa vám menia layouty v závislosti na rotácii zariadenia (pri landscape móde cez findViewByID by ste mali nájsť inštanciu _detailFragment_ containera a v prípade portrait zobrazenia bude _null_). 
+2. Implementujte funkcionalitu, že pri _landscape_ zobrazení sa zobrazia dva fragmentu vedľa seba, to znamená, na ľavo sa zobrazí zoznam fragmentov a na pravo sa zobrazí detail o konkrétnom recepte. Na to aby ste to spravili, využite tú vlastnosť, že sa menia layouty v závislosti na rotácii zariadenia (pri landscape móde cez findViewByID by ste mali nájsť inštanciu _detailFragment_ containera a v prípade portrait zobrazenia inštancia nebude nájde čiže bude _null_). 
 
-3. Ošetrite prípada _konfiguračnej zmeny_, kedy sa vám reštartuje aplikácia, aby si aplikácia zapametala posledný zvolený recept a pri rotácii obrazovky ho následne priamo zobrazila. 
+3. Vyskúšajte použiť _addToBackStack()_ metódu na uloženie fragmentu do zásobníka, aby funkcionalita bola nasledovná:
+   *  V "Portrait" móde po zobrazení detailu o recepte môže užívateľ kliknúť na spätné tlačítko a aplikácia sa opätovne vráti do zoznamu receptov. V zozname receptov sa pri stlačení spätného tlačidla aplikácia ukončí. 
+   *  V "Landscape" móde sa aplikácia pri stlačení spätného tlačidla ihneď ukončí. 
+
+4. Ošetrite prípad _konfiguračnej zmeny_, kedy sa vám reštartuje aplikácia, aby si aplikácia zapamätala posledný zvolený recept a pri rotácii obrazovky ho následne priamo zobrazila. 
 
 
 
