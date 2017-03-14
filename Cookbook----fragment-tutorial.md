@@ -49,6 +49,20 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
           holder.mImageView.setImageBitmap(recipes.get(position).getBitmapFromAsset(context));
           holder.mContentView.setText(recipes.get(position).title);
       ````
+      + každému prvku v zozname pridajte OnClickListener:
+
+ ````java
+ holder.mView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (null != mListener) {
+                    // Notify the active callbacks interface (the activity, if the
+                    // fragment is attached to one) that an item has been selected.
+                    mListener.onListFragmentInteraction(holder.mItem,position);
+                }
+            }
+        }); 
+ ````
 
 7. Upravte hlavnú triedu `MainActivity`
      - Pomocou supportFragment manažéra pridajte nový RecipeFragment do pripraveného kontajnera
