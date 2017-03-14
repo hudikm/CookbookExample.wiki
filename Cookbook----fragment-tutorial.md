@@ -40,7 +40,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 5. Upravte _fragment_item.xml_, aby obsahoval `ImageView` (malý nahľadový obrázok) s id: _smallImage_ a `TextView` id: _content_ názov receptu
 
 6. Upravte _MyRecepyRecyclerViewAdapter_ 
-    - upravte vnorenú triedu Viewholder: v konštruktore najdi inštancie UI prvkov vytvorených v súbore _fragment_item.xml_ (_ImageView a TextView_). hint. `itemView.findviewById(...)`
+    - upravte vnorenú triedu Viewholder: v konštruktore najdi inštancie UI prvkov vytvorených v súbore _fragment_item.xml_ (_ImageView a TextView_). pozn. `itemView.findviewById(...)`
     - upravte _MyRecepyRecyclerViewAdapter_, aby pracoval s dátami uloženými v liste typu `List<Recipe>`
     - upravte `onBindViewHolder`, aby pracoval s dátami receptov
 
