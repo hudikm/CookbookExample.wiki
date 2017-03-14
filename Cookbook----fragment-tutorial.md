@@ -37,7 +37,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
        recyclerView.setLayoutManager(new LinearLayoutManager(context));  
        recyclerView.setAdapter(new MyRecepyRecyclerViewAdapter(Singleton.getInstance().getRecipes(), mListener));
    ````
-5. Upravte _fragment_item.xml_, aby obsahoval `ImageView` (malý nahľadový obrázok) s id: smallImage a `TextView` id:content názov receptu
+5. Upravte _fragment_item.xml_, aby obsahoval `ImageView` (malý nahľadový obrázok) s id: _smallImage_ a `TextView` id: _content_ názov receptu
 
 6. Upravte _MyRecepyRecyclerViewAdapter_ 
     - upravte vnorenú triedu Viewholder: najdi inštancie ui prvkov vytvorených v súbore _fragment_item.xml_
