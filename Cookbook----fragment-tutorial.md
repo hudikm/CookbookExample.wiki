@@ -23,8 +23,8 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 
     Násladne budú vygenerované tieto súbory:
     - _RecipeFragment.java_ - fragment trieda
-    - _fragment_item_list.xml_ - layout fragmentu
-    - _fragment_item.xml_ - layout jedného riadku v zozname (RecycleListView)
+    - _fragment_recipe_list.xml_ - layout fragmentu
+    - _fragment_recipe.xml_ - layout jedného riadku v zozname (RecycleListView)
     - _MyRecepyRecyclerViewAdapter.java_ - trieda implementujúca recycleView adapter
 
 4. Urobte nasledujúce úpravy v _RecipeFragment_
@@ -37,10 +37,10 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
        recyclerView.setLayoutManager(new LinearLayoutManager(context));  
        recyclerView.setAdapter(new MyRecepyRecyclerViewAdapter(Singleton.getInstance().getRecipes(), mListener));
    ````
-5. Upravte _fragment_item.xml_, aby obsahoval `ImageView` (malý nahľadový obrázok) s id: _smallImage_ a `TextView` id: _content_ názov receptu
+5. Upravte _fragment_recipe.xml_, aby obsahoval `ImageView` (malý nahľadový obrázok) s id: _smallImage_ a `TextView` id: _content_ názov receptu
 
 6. Upravte _MyRecepyRecyclerViewAdapter_ 
-    - upravte vnorenú triedu Viewholder: v konštruktore najdi inštancie UI prvkov vytvorených v súbore _fragment_item.xml_ (_ImageView a TextView_). pozn. `itemView.findviewById(...)`
+    - upravte vnorenú triedu Viewholder: v konštruktore najdi inštancie UI prvkov vytvorených v súbore _fragment_recipe.xml_ (_ImageView a TextView_). pozn. `itemView.findviewById(...)`
     - upravte _MyRecepyRecyclerViewAdapter_, aby pracoval s dátami uloženými v liste typu `List<Recipe>`
     - upravte `onBindViewHolder`, aby pracoval s dátami receptov t.j. naplnťe vytvorené UI dátami a zároveň si uložte do viewHoldera referenciu na dáta konkrétneho receptu
 
