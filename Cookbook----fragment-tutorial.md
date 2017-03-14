@@ -65,8 +65,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
    @Override
     public void onListFragmentInteraction(Recipe item, int position) {
         Toast.makeText(this,item.title,Toast.LENGTH_SHORT).show();
-        createFragment(position);
-   }
+      }
    ````
 
 ***
