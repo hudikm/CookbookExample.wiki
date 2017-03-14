@@ -176,7 +176,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 </LinearLayout>
 ````
 
-**Tento vytvorený layout sa bude zobrazovať pri rotácii displeja (landscape)** 
+   **Tento vytvorený layout sa bude zobrazovať pri rotácii displeja (landscape)** 
 
 2. Implementujte funkcionalitu, že pri _landscape_ zobrazení sa zobrazia dva fragmentu vedľa seba, to znamená, na ľavo sa zobrazí zoznam fragmentov a na pravo sa zobrazí detail o konkrétnom recepte. Na to aby ste to spravili, využite tú vlastnosť, že sa menia layouty v závislosti na rotácii zariadenia (pri landscape móde cez findViewByID by ste mali nájsť inštanciu _detailFragment_ containera a v prípade portrait zobrazenia inštancia nebude nájde čiže bude _null_). 
 
