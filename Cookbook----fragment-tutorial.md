@@ -28,7 +28,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     - _MyRecepyRecyclerViewAdapter.java_ - trieda implementujúca recycleView adapter
 
 4. Urobte nasledujúce úpravy v _RecipeFragment_
-   - upravte interface `OnListFragmentInteractionListener` tak aby mal nasledovnú metódu `void onListFragmentInteraction(Recipe item, int position);`
+   - upravte interface `OnListFragmentInteractionListener`, aby mal nasledovnú metódu `void onListFragmentInteraction(Recipe item, int position);`
        - `Recipe item` - objekt typu recept, ktorý bol vybraný zo zoznamu - užívateľ naň klikol
        - `int position` - pozícia (index) objektu v zozname `List<Recipe>`, tento list je uložený v Singleton objekte
    - inicializujte RecycleView dynamický zoznam
@@ -37,12 +37,12 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
        recyclerView.setLayoutManager(new LinearLayoutManager(context));  
        recyclerView.setAdapter(new MyRecepyRecyclerViewAdapter(Singleton.getInstance().getRecipes(), mListener));
    ````
-5. Upravte _fragment_item.xml_ tak aby obsahoval `ImageView` (malý nahľadový obrázok) s id: smallImage a `TextView` id:content názov receptu
+5. Upravte _fragment_item.xml_, aby obsahoval `ImageView` (malý nahľadový obrázok) s id: smallImage a `TextView` id:content názov receptu
 
 6. Upravte _MyRecepyRecyclerViewAdapter_ 
     - upravte vnorenú triedu Viewholder: najdi inštancie ui prvkov vytvorených v súbore _fragment_item.xml_
-    - upravte _MyRecepyRecyclerViewAdapter_ tak aby pracoval s dátami uloženými v liste typu `List<Recipe>`
-    - upravte `onBindViewHolder` tak by pracoval s dátami receptov
+    - upravte _MyRecepyRecyclerViewAdapter_, aby pracoval s dátami uloženými v liste typu `List<Recipe>`
+    - upravte `onBindViewHolder`, aby pracoval s dátami receptov
 
       ````java
        holder.mImageView.setImageBitmap(recipes.get(position).getBitmapFromAsset(context));
@@ -118,7 +118,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
  ````
 11. V triede `DetailFragment` vyplnte vytvorené UI dátami o danom recepte. pri listView prvku použite ako adaptér ArrayAdapter: `new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)` 
 
-12. Vytvorte funkcionalitu tak aby po kliknutí na recept v zozname receptov sa zobrazil o tomto recepte detail. Inak povedané, treba vytvoriť novú inštanciu DetailFragmentu a zobraziť ju (_FragmentManager_) pri volaní metódy `onListFragmentInteraction` v MainActivity. 
+12. Vytvorte funkcionalitu, aby po kliknutí na recept v zozname receptov sa zobrazil o tomto recepte detail. Inak povedané, treba vytvoriť novú inštanciu DetailFragmentu a zobraziť ju (_FragmentManager_) pri volaní metódy `onListFragmentInteraction` v MainActivity. 
 
 
 ***
@@ -163,7 +163,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 
 2. Implemntujte funkcionalitu, že pri _landscape_ zobrazení sa zobrazia dva fragmentu vedľa seba, to znamená, na ľavo sa zobrazí zoznam fragmentov a na pravo sa zobrazi detail o konkrétnom recepte. Na to aby ste to spravili, využite tú vlastnoť, že sa vám menia layouty v závislosti na rotácii zariadenia (pri landscape móde cez findViewByID by ste mali nájsť inštanciu _detailFragment_ containera a v prípade portrait zobrazenia bude _null_). 
 
-3. Ošetrite prípada _konfiguračnej zmeny_, kedy sa vám reštartuje aplikácia, tak aby si aplikácia zapametala posledný zvolený recept a pri rotácii obrazovky ho následne priamo zobrazila. 
+3. Ošetrite prípada _konfiguračnej zmeny_, kedy sa vám reštartuje aplikácia, aby si aplikácia zapametala posledný zvolený recept a pri rotácii obrazovky ho následne priamo zobrazila. 
 
 
 
