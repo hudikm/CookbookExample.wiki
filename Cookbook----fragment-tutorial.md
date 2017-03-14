@@ -142,7 +142,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 ## Vytvorte funkcionalitu otáčania
 
 1. V adresári `res` vytvorte nový adresár `layout-land`. V novo vytvorenom adresári vytvorte súbor `activity_main.xml` a  obsah nastavte na:
-````xml
+    ````xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -175,7 +175,6 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
     </FrameLayout>
 </LinearLayout>
 ````
-
       **Tento vytvorený layout sa bude zobrazovať pri rotácii displeja (landscape)** 
 
 2. Implementujte funkcionalitu, že pri _landscape_ zobrazení sa zobrazia dva fragmentu vedľa seba, to znamená, na ľavo sa zobrazí zoznam fragmentov a na pravo sa zobrazí detail o konkrétnom recepte. Na to aby ste to spravili, využite tú vlastnosť, že sa menia layouty v závislosti na rotácii zariadenia (pri landscape móde cez findViewByID by ste mali nájsť inštanciu _detailFragment_ containera a v prípade portrait zobrazenia inštancia nebude nájde čiže bude _null_). 
