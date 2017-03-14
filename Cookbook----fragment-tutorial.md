@@ -183,7 +183,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
    *  V "Portrait" móde po zobrazení detailu o recepte môže užívateľ kliknúť na spätné tlačítko a aplikácia sa opätovne vráti do zoznamu receptov. V zozname receptov sa pri stlačení spätného tlačidla aplikácia ukončí. 
    *  V "Landscape" móde sa aplikácia pri stlačení spätného tlačidla ihneď ukončí. 
 
-4. Ošetrite prípad _konfiguračnej zmeny_, kedy sa vám reštartuje aplikácia, aby si aplikácia zapamätala posledný zvolený recept a pri rotácii obrazovky ho následne priamo zobrazila. 
+4. Ošetrite prípad _konfiguračnej zmeny_, kedy sa vám reštartuje aplikácia, aby si aplikácia zapamätala posledný zvolený recept a pri rotácii obrazovky ho následne priamo zobrazila. Pre dosiahnutie kontinuálnej funkcionality spätného tlačítka v aplikácii, treba pri zmene orientácie displeja z "portrait" na "landscape", vymazať zásobník uložených fragmentov. `popBackStack()`  
 
 
 
