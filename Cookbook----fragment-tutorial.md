@@ -178,7 +178,7 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
       **Tento vytvorený layout sa bude zobrazovať pri rotácii displeja (landscape)** 
 
 2. Implementujte funkcionalitu, že pri _landscape_ zobrazení sa zobrazia dva fragmenty vedľa seba, to znamená, na ľavo sa zobrazí zoznam receptov a na pravo sa zobrazí detail o konkrétnom recepte. Na to aby ste to spravili, využite tú vlastnosť, že sa menia layouty v závislosti na rotácii zariadenia:
-  - pri landscape móde cez findViewByID by ste mali nájsť inštanciu _detailFragment_ containera a v prípade portrait zobrazenia inštancia nebude nájde čiže bude _null_. 
+  - pri landscape móde cez findViewByID by ste mali nájsť inštanciu _detailFragment_ containera a v prípade portrait zobrazenia inštancia nebude nájdá čiže bude _null_. 
 
 3. Vyskúšajte použiť _addToBackStack()_ metódu na uloženie fragmentu do zásobníka, aby funkcionalita bola nasledovná:
    *  V "Portrait" móde po zobrazení detailu o recepte môže užívateľ kliknúť na spätné tlačítko a aplikácia sa opätovne vráti do zoznamu receptov. V zozname receptov sa pri stlačení spätného tlačidla aplikácia ukončí. 
