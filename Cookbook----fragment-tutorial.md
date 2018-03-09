@@ -1,4 +1,7 @@
 # Tutorial na vytvorenie demo aplikácie "kuchárska kniha"
+### Ukážka finálnej aplikácie: [galéria](/Galeria)
+
+***
 
 1. Naklonovať základnú aplikáciu s [GitHub-u](https://github.com/hudikm/CookbookExample.git)
 
