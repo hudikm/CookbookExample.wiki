@@ -1,5 +1,5 @@
 # Tutorial na vytvorenie demo aplikácie "kuchárska kniha"
-### Ukážka finálnej aplikácie: [galéria](/Galeria)
+### Ukážka finálnej aplikácie: [galéria](../Galeria)
 
 ***
 
