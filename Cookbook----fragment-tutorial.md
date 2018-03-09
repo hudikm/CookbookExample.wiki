@@ -134,7 +134,9 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
  ````
 11. V triede `DetailFragment` naplnte vytvorené UI dátami o danom recepte. Pri _listView _prvku použite ako adaptér _ArrayAdapter_: 
 
-    `new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)` 
+````java
+new ArrayAdapter<String>(getContext(), android.R.layout.simple_list_item_1, Singleton.getInstance().getRecipes().get(position).ingredients)
+```` 
 
 12. Vytvorte funkcionalitu, aby po kliknutí na recept v zozname receptov sa zobrazil o tomto recepte detail. Inak povedané, treba vytvoriť novú inštanciu DetailFragmentu a zobraziť ju (_FragmentManager_) pri volaní metódy `onListFragmentInteraction` v MainActivity. 
 
