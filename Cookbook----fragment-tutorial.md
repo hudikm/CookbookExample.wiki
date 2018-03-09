@@ -87,17 +87,18 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 ## Fragment detail
 
 9. Vytvorte nový prázdny fragment s názvom DetailFragment
-   - Vytvorte factory metódu _newInstance_, ktorá vráti inštanciu novo vytvoreného fragmentu. Factory metóda by mala mať vstupný parameter _position_, ktorý informuje novú aktivitu o tom, ktorý recept má zobraziť.
+   - V triede `DetailFragment` vytvorte factory metódu _newInstance_, ktorá vráti inštanciu novo vytvoreného fragmentu. Factory metóda by mala mať vstupný parameter _position_, ktorý informuje novú aktivitu o tom, ktorý recept má zobraziť.
 ````java
    public static DetailFragment newInstance(int position) {
         DetailFragment fragment = new DetailFragment();
+        //Vytvorenie bundle objektu, za pomoci ktoreho odoslete index(poziciu v liste) receptu
         Bundle args = new Bundle();
         args.putInt(ARG_PARAM1, position);
-        fragment.setArguments(args);
+        fragment.setArguments(args); // Ulozenie bundle objektu vo vytvorenom fragmente
         return fragment;
     } 
 ```` 
-
+* Uložený `Bundle`objekt získate v novom fragmente pomocou príkazu `getArguments`
 10. Upravte layout súbor prisluchajúci k `DetailFragment` aby obsahoval _ImageView, ListView, TextView_
  ````xml
  <?xml version="1.0" encoding="utf-8"?>
@@ -141,8 +142,8 @@ poznámka: uistite sa, ze ste pridali id _listFrameLayout_ danemú kontajneru
 ***
 ## Vytvorte funkcionalitu otáčania
 
-1. V adresári `res` vytvorte nový adresár `layout-land`. V novo vytvorenom adresári vytvorte súbor `activity_main.xml` a  obsah nastavte na:
-    ````xml
+1. V adresári `res` vytvorte nový adresár `layout-land`. V novo vytvorenom adresári vytvorte súbor `activity_main.xml` a následne obsah prepíšte na:
+````xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
